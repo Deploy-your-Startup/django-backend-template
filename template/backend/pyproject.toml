@@ -24,10 +24,9 @@ dev = [
     # and `./make.sh lint` gates CI, so an unpinned bump could flood a project
     # with errors nobody introduced. Bump deliberately, then `./make.sh format`.
     "ruff>=0.17.5,<0.18",
-    # Exact pin, not a range: ty is 0.0.x and explicitly has no stable API —
-    # diagnostics can change between any two releases. Since it blocks the
-    # lint gate, an unpinned bump would turn every pipeline red at once.
-    "ty==0.0.104",
+    # Pin ty exactly so new diagnostics from minor releases reach the CI
+    # lint gate through an explicit, reviewed dependency update.
+    "ty==1.1.0",
     # Teaches every type checker what Django generates at runtime (`objects`,
     # field types). Without it ty reports `Model has no attribute "objects"`
     # on every query. Reverse relations from `related_name` still need explicit
