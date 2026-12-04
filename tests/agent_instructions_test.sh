@@ -100,6 +100,25 @@ with tempfile.TemporaryDirectory() as temporary:
     assert "docs/testing-policy.md" in instructions
     assert (project / "docs/testing-policy.md").is_file()
 
+    # GIVEN a generated project, WHEN the Factory reads its playbook and
+    # interface, THEN the feature workflow can use the project's checks.
+    playbook = yaml.safe_load((project / "factory.yaml").read_text())
+    assert playbook["version"] == 1
+    assert set(playbook["workflows"]) == {"feature"}
+    feature = playbook["workflows"]["feature"]
+    assert feature["stations"][feature["entry"]]["uses"] == "feature.prepare"
+    interface = yaml.safe_load((project / "startup-interface.yaml").read_text())
+    assert interface["version"] == 1
+    for resource in interface["resources"].values():
+        assert (project / resource["path"]).is_file()
+    assert {"testing.review-policy", "product.context"} <= set(interface["resources"])
+    assert {"checks.backend-tests", "checks.browser"} <= set(interface["actions"])
+    for action in interface["actions"].values():
+        assert action["argv"] and all(isinstance(arg, str) and arg for arg in action["argv"])
+    assert {"factory.yaml", "startup-interface.yaml"} <= set(
+        yaml.safe_load((source / "copier.yml").read_text())["_skip_if_exists"]
+    )
+
     if (project / "backend").exists():
         assert project / "docs/architecture/0006-business-logic-in-services.md" in linked_adrs
         assert (project / "backend/AGENTS.md").is_file()

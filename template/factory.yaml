@@ -1,0 +1,36 @@
+version: 1
+name: '§§deploy_your_startup.project_name§§ Factory'
+
+workflows:
+  feature:
+    entry: prepare
+    maxRounds: 2
+    stations:
+      prepare:
+        uses: feature.prepare
+        label: Check the brief and startup interface
+        crew: machine
+        on:
+          ready: { to: approve, artifact: Pinned brief and checks }
+          failed: { to: stop, artifact: Preflight findings }
+      approve:
+        uses: factory.approval
+        label: Approve the brief
+        crew: human
+        on:
+          approved: { to: build, artifact: Approved brief }
+      build:
+        uses: sprowi.feature
+        label: Build, check and review
+        crew: ai
+        on:
+          passed: { to: handoff, artifact: Verified patch }
+          failed: { to: stop, artifact: Build or review findings }
+      handoff:
+        uses: factory.handoff
+        label: Verified patch ready
+        crew: machine
+      stop:
+        uses: factory.stop
+        label: Stop
+        crew: machine
