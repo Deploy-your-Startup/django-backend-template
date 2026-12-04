@@ -19,7 +19,8 @@ database.
 ## Consequences
 
 When check commands change, update the interface in the same commit. Use
-`factory.yaml` to change the project's feature workflow. Template updates
+`factory.yaml` to change the project's feature workflow, including the engine
+and model of its build station and the run's budget. Template updates
 preserve both files so the project can keep its own workflow and commands.
 
 ## Alternatives considered

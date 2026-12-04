@@ -5,6 +5,8 @@ workflows:
   feature:
     entry: prepare
     maxRounds: 2
+    budget:
+      claude: { costUsd: 3 }
     stations:
       prepare:
         uses: feature.prepare
@@ -23,6 +25,8 @@ workflows:
         uses: sprowi.feature
         label: Build, check and review
         crew: ai
+        engine: claude
+        model: claude-haiku-5-5
         on:
           passed: { to: handoff, artifact: Verified patch }
           failed: { to: stop, artifact: Build or review findings }

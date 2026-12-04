@@ -107,6 +107,9 @@ with tempfile.TemporaryDirectory() as temporary:
     assert set(playbook["workflows"]) == {"feature"}
     feature = playbook["workflows"]["feature"]
     assert feature["stations"][feature["entry"]]["uses"] == "feature.prepare"
+    build = next(station for station in feature["stations"].values() if station["uses"] == "sprowi.feature")
+    assert build["engine"] == "claude" and build["model"]
+    assert feature["budget"]["claude"]["costUsd"] > 0
     interface = yaml.safe_load((project / "startup-interface.yaml").read_text())
     assert interface["version"] == 1
     for resource in interface["resources"].values():
