@@ -17,7 +17,9 @@ copier.run_copy(str(source), str(Path(sys.argv[2]) / "app"), defaults=True, quie
 PY
 cd "$project/app/backend"
 export DATABASE_URL=sqlite:///:memory:
-./make.sh test api/tests.py
+./make.sh test api/tests.py --junitxml=test-results/junit.xml
+# THEN the report names the tests that ran, as the Startup Factory reads it.
+grep -q 'name="test_health_endpoint' test-results/junit.xml
 # THEN the default run has no measurement overhead or output.
 test ! -e coverage/cobertura.xml
 test ! -e coverage/integration.coverage

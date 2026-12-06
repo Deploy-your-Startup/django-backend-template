@@ -82,6 +82,9 @@ jobs:
       - name: Test the generated application in a browser
         working-directory: ../generated/e2e_tests
         run: ./make.sh lint && STARTUP_COVERAGE=true ./make.sh test_e2e
+      - name: Check the test reports the Startup Factory reads
+        working-directory: ../generated/e2e_tests
+        run: for report in test-results/junit.xml; do grep -q '<testcase ' "$report"; done
       - name: Check the coverage harness contract
         working-directory: ../generated/backend
         run: |

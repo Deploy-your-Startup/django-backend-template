@@ -7,8 +7,10 @@ uv run --no-project --with copier==9.18.2 python - "$root" <<'CHECK'
 from pathlib import Path
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
+import tomllib
 
 import copier
 
@@ -93,7 +95,6 @@ with tempfile.TemporaryDirectory() as temporary:
     # Template ADRs stay below 0100 so generated projects can number their own from 0100.
     assert all(int(path.name[:4]) < 100 for path in exported_adrs), "Template ADRs use 0001-0099"
     # The generated project carries the ADR check that guards later template updates.
-    import subprocess
     subprocess.run([sys.executable, "tests/test_agent_links_integration.py"], cwd=project, check=True)
     test_adrs = [path for path in exported_adrs if path.name.endswith("test-strategy.md")]
     assert len(test_adrs) == 1
@@ -101,23 +102,40 @@ with tempfile.TemporaryDirectory() as temporary:
     assert (project / "docs/testing-policy.md").is_file()
 
     # GIVEN a generated project, WHEN the Factory reads its playbook and
-    # interface, THEN the feature workflow can use the project's checks.
+    # interface, THEN every station leads on and every command can run.
     playbook = yaml.safe_load((project / "factory.yaml").read_text())
     assert playbook["version"] == 1
+    assert playbook["name"] == "instructions-check Factory"
     assert set(playbook["workflows"]) == {"feature"}
     feature = playbook["workflows"]["feature"]
-    assert feature["stations"][feature["entry"]]["uses"] == "feature.prepare"
-    build = next(station for station in feature["stations"].values() if station["uses"] == "sprowi.feature")
-    assert build["engine"] == "claude" and build["model"]
+    stations = feature["stations"]
+    assert stations[feature["entry"]]["uses"] == "feature.prepare"
+    assert [station["uses"] for station in stations.values()] == [
+        "feature.prepare", "sprowi.plan-review", "factory.approval", "sprowi.implement", "sprowi.verify",
+        "sprowi.review", "factory.rework", "factory.handoff", "factory.stop"]
+    for station in stations.values():
+        assert all(route["to"] in stations for route in station.get("on", {}).values())
     assert feature["budget"]["claude"]["costUsd"] > 0
+
     interface = yaml.safe_load((project / "startup-interface.yaml").read_text())
     assert interface["version"] == 1
     for resource in interface["resources"].values():
         assert (project / resource["path"]).is_file()
     assert {"testing.review-policy", "product.context"} <= set(interface["resources"])
-    assert {"checks.backend-tests", "checks.browser"} <= set(interface["actions"])
-    for action in interface["actions"].values():
-        assert action["argv"] and all(isinstance(arg, str) and arg for arg in action["argv"])
+    actions = interface["actions"]
+    assert {"checks.backend-lint", "checks.backend-test", "checks.e2e-lint", "checks.e2e"} <= set(actions)
+    assert next(iter(actions.values()))["argv"] == ["mise", "install"], "The pinned tools come first"
+    tasks = tomllib.loads((project / "mise.toml").read_text())["tasks"]
+    subprocess.run(["git", "init", "--quiet"], cwd=project, check=True)
+    for name, action in actions.items():
+        argv = action["argv"]
+        assert argv and all(isinstance(arg, str) and arg for arg in argv)
+        if argv[:2] == ["mise", "run"]:
+            assert argv[2] in tasks, f"{name}: mise.toml has no task {argv[2]}"
+        if "report" in action:
+            ignored = subprocess.run(["git", "check-ignore", "--quiet", action["report"]], cwd=project)
+            assert ignored.returncode == 0, f"{name}: ignore {action['report']} in Git"
+    assert {name for name, action in actions.items() if "report" in action} == {"checks.backend-test", "checks.e2e"}
     assert {"factory.yaml", "startup-interface.yaml"} <= set(
         yaml.safe_load((source / "copier.yml").read_text())["_skip_if_exists"]
     )

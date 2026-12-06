@@ -5,19 +5,23 @@ resources:
   product.context:
     path: docs/product.md
 actions:
+  setup.tools:
+    argv: [mise, install]
   setup.backend:
-    argv: [./backend/make.sh, setup_local]
-  setup.browser-tests:
-    argv: [npm, ci, --prefix, e2e_tests]
+    argv: [mise, exec, --, ./backend/make.sh, setup_local]
+  setup.e2e:
+    argv: [mise, exec, --, npm, ci, --prefix, e2e_tests]
   setup.chromium:
-    argv: [npm, exec, --prefix, e2e_tests, --, playwright, install, --with-deps, chromium]
+    argv: [mise, exec, --, npm, exec, --prefix, e2e_tests, --, playwright, install, --with-deps, chromium]
   checks.agent-instructions:
     argv: [python3, tests/test_agent_links_integration.py]
   checks.backend-lint:
-    argv: [./backend/make.sh, lint]
-  checks.backend-tests:
-    argv: [./backend/make.sh, test]
-  checks.browser-lint:
-    argv: [./e2e_tests/make.sh, lint]
-  checks.browser:
-    argv: [./e2e_tests/make.sh, test_e2e]
+    argv: [mise, run, "backend:lint"]
+  checks.backend-test:
+    argv: [mise, run, "backend:test", --junitxml=test-results/junit.xml]
+    report: backend/test-results/junit.xml
+  checks.e2e-lint:
+    argv: [mise, run, "e2e:lint"]
+  checks.e2e:
+    argv: [mise, run, "e2e:test"]
+    report: e2e_tests/test-results/junit.xml
