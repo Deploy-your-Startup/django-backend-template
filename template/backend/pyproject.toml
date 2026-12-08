@@ -7,10 +7,10 @@ dependencies = [
     "dj-database-url>=3.1.2,<4",
     "sentry-sdk>=2.75.0,<3",
     "websockets~=17.4",
-    "redis>=8.1.0,<9",
+    "redis>=8.2.0,<9",
     "async-timeout>=5.0.1,<6",
     "uvicorn[standard]>=0.54.0,<0.55",
-    "fastapi>=0.162.7,<0.163",
+    "fastapi>=0.165.0,<0.166",
     "pillow>=13.0.0,<14",
     "django>=6.1.3",
     "django-bootstrap5>=26.4",
@@ -23,7 +23,7 @@ dev = [
     # Pinned to a minor series: ruff's *default* rule set grows with releases,
     # and `./make.sh lint` gates CI, so an unpinned bump could flood a project
     # with errors nobody introduced. Bump deliberately, then `./make.sh format`.
-    "ruff>=0.17.5,<0.18",
+    "ruff>=0.17.6,<0.18",
     # Pin ty exactly so new diagnostics from minor releases reach the CI
     # lint gate through an explicit, reviewed dependency update.
     "ty==1.1.0",
@@ -32,7 +32,7 @@ dev = [
     # on every query. Reverse relations from `related_name` still need explicit
     # RelatedManager annotations under TYPE_CHECKING.
     "django-stubs>=6.1.2",
-    "httpx>=0.28.1,<0.29",
+    "httpx>=0.29.0,<0.30",
     "pytest>=9.2.0,<10",
     "pytest-django>=4.14.0,<5",
     "pytest-asyncio>=1.5.0,<2",
