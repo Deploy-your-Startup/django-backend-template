@@ -44,6 +44,10 @@ run = "./make.sh k3s_upgrade --environment production"
 [tools]
 node = "24"
 
+[tasks."e2e:lint"]
+dir = "e2e_tests"
+run = "./make.sh lint"
+
 [tasks."e2e:test"]
 dir = "e2e_tests"
 run = "./make.sh test_e2e"

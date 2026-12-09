@@ -37,3 +37,12 @@ integration coverage in CI; percentages are never averaged.
 Existing projects first need a shared deployment release with the compatible
 parallel workflow: adopt it with `startup update`. Application files are updated
 separately with `startup template update`; preview both operations first.
+
+## Test reports
+
+Playwright writes `test-results/junit.xml` in `e2e_tests/` on every run. For pytest,
+ask for it with `mise run backend:test --junitxml=test-results/junit.xml`.
+The Startup Factory reads these files as proof for the scenarios of a brief
+([ADR 0012](architecture/0012-startup-interface.md)). Tag a test with
+`[scenario:<id>]` in its title, or in pytest with
+`pytest.param(..., id="scenario:<id>")`.

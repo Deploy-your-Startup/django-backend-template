@@ -1,0 +1,27 @@
+version: 1
+resources:
+  testing.review-policy:
+    path: docs/testing-policy.md
+  product.context:
+    path: docs/product.md
+actions:
+  setup.tools:
+    argv: [mise, install]
+  setup.backend:
+    argv: [mise, exec, --, ./backend/make.sh, setup_local]
+  setup.e2e:
+    argv: [mise, exec, --, npm, ci, --prefix, e2e_tests]
+  setup.chromium:
+    argv: [mise, exec, --, npm, exec, --prefix, e2e_tests, --, playwright, install, --with-deps, chromium]
+  checks.agent-instructions:
+    argv: [python3, tests/test_agent_links_integration.py]
+  checks.backend-lint:
+    argv: [mise, run, "backend:lint"]
+  checks.backend-test:
+    argv: [mise, run, "backend:test", --junitxml=test-results/junit.xml]
+    report: backend/test-results/junit.xml
+  checks.e2e-lint:
+    argv: [mise, run, "e2e:lint"]
+  checks.e2e:
+    argv: [mise, run, "e2e:test"]
+    report: e2e_tests/test-results/junit.xml
