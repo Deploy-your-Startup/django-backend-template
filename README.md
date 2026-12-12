@@ -37,3 +37,11 @@ files are required. A successful Actions deployment run records execution.
 The CLI selects its tested template release by default; use `--template-version`
 to select another published release deliberately. Single-version deployment
 requires CLI v0.1.52 or newer.
+
+## Startup Factory
+
+Each generated project declares its available commands and resources in
+[startup-interface.yaml](template/startup-interface.yaml). Configure individual
+Hub stations in [factory.yaml](template/factory.yaml). Copier preserves both
+files on update. See [ADR 0012](template/docs/architecture/0012-startup-factory.md)
+for worker requirements and acceptance.

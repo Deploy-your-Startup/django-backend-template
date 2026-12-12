@@ -1,0 +1,38 @@
+version: 1
+resources:
+  product.context: {path: docs/product.md}
+  testing.review-policy: {path: docs/testing-policy.md}
+actions:
+  setup.backend:
+    argv: [./backend/make.sh, setup_local]
+  setup.browser:
+    argv: [mise, exec, --, ./e2e_tests/make.sh, setup_local]
+  checks.backend-lint:
+    argv: [./backend/make.sh, lint]
+  checks.integration:
+    # libpq uses the PG* variables of this disposable PostgreSQL cluster.
+    argv:
+      - pg_virtualenv
+      - -t
+      - bash
+      - -euc
+      - |
+        createdb startup_integration
+        export DATABASE_URL=postgresql:///startup_integration
+        ./backend/make.sh test --junitxml=coverage/factory.xml
+    report: backend/coverage/factory.xml
+  checks.browser-lint:
+    argv: [mise, exec, --, ./e2e_tests/make.sh, lint]
+  checks.browser:
+    argv:
+      - pg_virtualenv
+      - -t
+      - bash
+      - -euc
+      - |
+        createdb startup_browser
+        export E2E_DATABASE_URL=postgresql:///startup_browser
+        export E2E_APP_PORT=$((PGPORT + 10000))
+        mise exec -- ./e2e_tests/make.sh test_e2e
+  checks.docs:
+    argv: [python3, tests/test_agent_links_integration.py]
