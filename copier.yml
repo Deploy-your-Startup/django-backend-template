@@ -25,7 +25,7 @@ _exclude:
   - '**/privacy-test-results'
   - '**/playwright-report'
 _skip_if_exists:
-  - startup-interface.yaml
+  - factory-interface.yaml
   - factory.yaml
   - backend/project/site-policy.json
   # The owner describes the product once; updates never rewrite it.
