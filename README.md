@@ -41,7 +41,7 @@ requires CLI v0.1.52 or newer.
 ## Startup Factory
 
 Each generated project declares its available commands and resources in
-[startup-interface.yaml](template/startup-interface.yaml). Configure individual
+[factory-interface.yaml](template/factory-interface.yaml). Configure individual
 Hub stations in [factory.yaml](template/factory.yaml). Copier preserves both
 files on update. See [ADR 0012](template/docs/architecture/0012-startup-factory.md)
 for worker requirements and acceptance.
