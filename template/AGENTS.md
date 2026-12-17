@@ -17,12 +17,22 @@ Local Postgres is started by Compose only when DATABASE_URL is absent.
 Use the startup CLI for deployment, Ansible and Vault. Never print or persist
 decrypted secrets. Ask before destructive restores or secret rotation.
 
+Never guess CPU or memory limits. Before adding a workload or changing
+`resources`, ask the owner two things: do they want limits at all, and how high?
+Always ask for mail servers, databases, search, JVM, AI and media services, even
+when usage is known. Include measured usage or say that none exists, and wait for
+the answer before writing the manifest. Decisions already made and standard web
+services with the template values need no question. On a shared cluster,
+containers without their own limits silently get 1 GiB of memory. The
+`deploy-your-startup` skill has the details.
+
 ## Where the rules live
 
 | Topic | Source |
 |---|---|
 | Product, audience and scope | [Product](docs/product.md) |
 | Tests and completion claims | [Testing policy](docs/testing-policy.md), [ADR 0001](docs/architecture/0001-test-strategy.md), [coverage](docs/testing.md) |
+| Skills, AGENTS.md, prompts and agent workflows | [Behavioral evaluation rule](docs/testing-policy.md#coding-agent-behavior), [ADR 0003](https://github.com/Deploy-your-Startup/cli/blob/main/docs/adr/0003-behavioral-agent-evaluations.md), [examples](https://github.com/Deploy-your-Startup/cli/blob/main/evals/README.md) |
 | Security before public sharing | [Security checklist](docs/security.md) |
 | Legal pages, consent, analytics | [Privacy](docs/privacy.md), [ADR 0008](docs/architecture/0008-local-consent.md) |
 | Template updates | [Operations](docs/operations.md) |
