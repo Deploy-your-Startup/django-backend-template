@@ -18,11 +18,12 @@ Use the startup CLI for deployment, Ansible and Vault. Never print or persist
 decrypted secrets. Ask before destructive restores or secret rotation.
 
 Never guess CPU or memory limits. Before adding a workload or changing
-`resources`, ask the owner whether to set limits and how high, always for mail
-servers, databases, search, JVM, AI and media services. Include measured usage
-or say that none exists, and wait for the answer before writing the manifest.
-Standard web services keep the template values. On a shared cluster, containers
-without their own limits silently get 1 GiB of memory. The
+`resources`, ask the owner two things: do they want limits at all, and how high?
+Always ask for mail servers, databases, search, JVM, AI and media services, even
+when usage is known. Include measured usage or say that none exists, and wait for
+the answer before writing the manifest. Decisions already made and standard web
+services with the template values need no question. On a shared cluster,
+containers without their own limits silently get 1 GiB of memory. The
 `deploy-your-startup` skill has the details.
 
 ## Where the rules live
