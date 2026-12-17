@@ -31,6 +31,7 @@ without their own limits silently get 1 GiB of memory. The
 |---|---|
 | Product, audience and scope | [Product](docs/product.md) |
 | Tests and completion claims | [Testing policy](docs/testing-policy.md), [ADR 0001](docs/architecture/0001-test-strategy.md), [coverage](docs/testing.md) |
+| Skills, AGENTS.md, prompts and agent workflows | [Behavioral evaluation rule](docs/testing-policy.md#coding-agent-behavior), [ADR 0003](https://github.com/Deploy-your-Startup/cli/blob/main/docs/adr/0003-behavioral-agent-evaluations.md), [examples](https://github.com/Deploy-your-Startup/cli/blob/main/evals/README.md) |
 | Security before public sharing | [Security checklist](docs/security.md) |
 | Legal pages, consent, analytics | [Privacy](docs/privacy.md), [ADR 0008](docs/architecture/0008-local-consent.md) |
 | Template updates | [Operations](docs/operations.md) |
