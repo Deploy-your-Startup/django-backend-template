@@ -52,7 +52,8 @@ with tempfile.TemporaryDirectory() as temporary:
     interface = yaml.safe_load(interface_path.read_text())
     factory = yaml.safe_load(factory_path.read_text())
     assert interface["version"] == factory["version"] == 1
-    assert factory["extends"] == "hub"
+    assert "extends" not in factory
+    assert factory["workflows"]["feature"]["stations"]["publish"]["kind"] == "agent"
     feature = factory["workflows"]["feature"]
     assert feature["acceptance"] == "plan"
     stations = feature["stations"]
