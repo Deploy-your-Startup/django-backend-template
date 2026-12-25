@@ -10,7 +10,7 @@ The presence of a tool configuration file does not describe the checks to run.
 ## Decision
 
 Publish named resources and ordered argument lists in
-[startup-interface.yaml](../../startup-interface.yaml). Reference their IDs in
+[factory-interface.yaml](../../factory-interface.yaml). Reference their IDs in
 [factory.yaml](../../factory.yaml) to configure individual stations of the Hub
 feature workflow. Keep `acceptance: plan` so the approved plan determines the
 evidence required for each feature. The Hub owns the workflow and permissions.

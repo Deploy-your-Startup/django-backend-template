@@ -47,7 +47,7 @@ with tempfile.TemporaryDirectory() as temporary:
     # GIVEN a generated project, WHEN inspecting the feature workflow,
     # THEN each resource exists and every check is explicitly selected.
     import yaml
-    interface_path = project / "startup-interface.yaml"
+    interface_path = project / "factory-interface.yaml"
     factory_path = project / "factory.yaml"
     interface = yaml.safe_load(interface_path.read_text())
     factory = yaml.safe_load(factory_path.read_text())
