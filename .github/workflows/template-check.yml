@@ -33,7 +33,7 @@ jobs:
       DATABASE_URL: postgres://admin:admin@127.0.0.1:5432/template_check
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Check rendered deployment contract
         run: bash tests/render_roles_test.sh
       - name: Test optional local coverage contract
@@ -69,7 +69,7 @@ jobs:
       - name: Test generated backend
         working-directory: ../generated/backend
         run: ./make.sh coverage
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '24'
       - name: Install browser test dependencies
@@ -89,7 +89,7 @@ jobs:
           grep -q 'filename="api/routes.py"' coverage/cobertura.xml
           ls coverage/integration.coverage coverage/e2e.coverage.*
       - name: Report coverage of the generated project
-        uses: Deploy-your-Startup/deploy/.github/actions/coverage-report@bfa2f4ceb411e303451b359db80071f5af20ca35 # v2.1.0
+        uses: Deploy-your-Startup/deploy/.github/actions/coverage-report@feb4bca19297939af7238535994d3ee6fbe55d0d # v2.7.0
         with:
           title: Coverage of the generated project
           comment_key: generated-project
